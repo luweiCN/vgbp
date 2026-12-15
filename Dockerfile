@@ -1,5 +1,5 @@
 # 使用 Harbor 代理的 Node.js 22 镜像
-FROM www.luwei.space:4008/proxy-docker-hub/library/node:22-alpine AS builder
+FROM harbor.luwei.host/proxy-docker-hub/library/node:22-alpine AS builder
 # 构建时间: 2024-12-19 14:00 (支持构建参数)
 
 # 定义构建参数（这些将由 Dokploy 的 Build-time Arguments 提供）
@@ -41,7 +41,7 @@ RUN rm -f dist/.env*
 RUN cp public/robots.txt dist/robots.txt 2>/dev/null || true
 
 # 生产阶段：使用 Nginx 提供静态文件
-FROM www.luwei.space:4008/proxy-docker-hub/library/nginx:alpine
+FROM harbor.luwei.host/proxy-docker-hub/library/nginx:alpine
 
 # 复制自定义 Nginx 配置（只需要 server 块）
 RUN echo 'server { \
